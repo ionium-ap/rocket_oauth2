@@ -87,6 +87,7 @@ impl HyperRustlsAdapter {
 
 #[async_trait::async_trait]
 impl Adapter for HyperRustlsAdapter {
+    #[cfg_attr(feature = "tracing", tracing::instrument(skip_all))]
     fn authorization_uri(
         &self,
         config: &OAuthConfig,
@@ -132,6 +133,7 @@ impl Adapter for HyperRustlsAdapter {
             .into_owned())
     }
 
+    #[cfg_attr(feature = "tracing", tracing::instrument(skip_all))]
     async fn exchange_code(
         &self,
         config: &OAuthConfig,

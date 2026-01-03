@@ -403,6 +403,7 @@ impl<'r, K: 'static> FromRequest<'r> for TokenResponse<K> {
     // TODO: What do providers do if they *reject* the authorization?
     /// Handle the redirect callback, delegating to the Adapter to perform the
     /// token exchange.
+    #[cfg_attr(feature = "tracing", tracing::instrument(skip_all))]
     async fn from_request(request: &'r Request<'_>) -> request::Outcome<Self, Self::Error> {
         let oauth2 = request
             .rocket()
@@ -716,6 +717,7 @@ impl<K: 'static> OAuth2<K> {
     ///     oauth2.refresh(refresh_token).await.unwrap();
     /// }
     /// ```
+    #[cfg_attr(feature = "tracing", tracing::instrument(skip_all))]
     pub async fn refresh(&self, refresh_token: &str) -> Result<TokenResponse<K>, Error> {
         self.0
             .adapter
